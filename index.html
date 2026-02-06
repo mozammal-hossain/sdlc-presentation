@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDLC: Agile in Action - Interactive Presentation</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Excel Sheet Styles */
+        .excel-container {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            border: 1px solid #d0d7de;
+            background: #fff;
+            color: #000;
+            font-size: 0.85rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .excel-row {
+            display: grid;
+            grid-template-columns: 40px 150px 150px 250px 300px 80px 80px 80px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .excel-cell {
+            padding: 8px;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+
+        .excel-cell:last-child {
+            border-right: none;
+        }
+
+        .excel-header {
+            background: #CFE2F3;
+            /* Light Blue */
+            font-weight: bold;
+            text-align: center;
+            justify-content: center;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .excel-title {
+            grid-column: 1 / -1;
+            background: #FCE5CD;
+            /* Peach */
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #999;
+        }
+
+        .excel-highlight-yellow {
+            background: #FFF2CC;
+        }
+
+        .excel-total-row {
+            font-weight: bold;
+            background: #f9f9f9;
+        }
+
+        :root {
+            --primary: #0F766E;
+            --primary-light: #14B8A6;
+            --primary-dark: #064E3B;
+            --accent: #F59E0B;
+            --text: #1E293B;
+            --text-light: #64748B;
+            --bg: #F8FAFC;
+            --white: #FFFFFF;
+            --border: #E2E8F0;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Slide System */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            opacity: 0;
+            animation: fadeInSlide 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInSlide {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(50px, -50px) rotate(120deg);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) rotate(240deg);
+            }
+        }
+
+        .title-slide h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .title-slide .presenter {
+            font-size: 1.125rem;
+            opacity: 0.8;
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Interactive Poll */
+        .poll-container {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .poll-question {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+        }
+
+        .poll-option {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poll-option:hover {
+            border-color: var(--primary);
+            background: rgba(15, 118, 110, 0.05);
+        }
+
+        .poll-option.selected {
+            border-color: var(--primary);
+            background: rgba(15, 118, 110, 0.1);
+        }
+
+        .jira-modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(9, 30, 66, 0.54);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+
+        .jira-modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .jira-modal {
+            background: #FFFFFF;
+            width: 500px;
+            border-radius: 4px;
+            box-shadow: 0 8px 16px -4px rgba(9, 30, 66, 0.25), 0 0 0 1px rgba(9, 30, 66, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .jira-modal-overlay.active .jira-modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .jira-modal-header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: centers;
+        }
+
+        .jira-modal-header h2 {
+            font-size: 1.25rem;
+            color: #172B4D;
+            font-weight: 500;
+        }
+
+        .jira-modal-content {
+            padding: 0 2rem 2rem;
+        }
+
+        .jira-form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .jira-label {
+            display: block;
+            color: #6B778C;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .jira-input,
+        .jira-select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #DFE1E6;
+            border-radius: 3px;
+            background: #FAFBFC;
+            color: #172B4D;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .jira-input:focus,
+        .jira-select:focus {
+            background: #FFFFFF;
+            border-color: #4C9AFF;
+            outline: none;
+        }
+
+        .jira-type-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .jira-type-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 2px solid #DFE1E6;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #42526E;
+        }
+
+        .jira-type-option.selected {
+            border-color: #0052CC;
+            background: #DEEBFF;
+            color: #0052CC;
+        }
+
+        .jira-modal-footer {
+            padding: 1rem 2rem;
+            border-top: 1px solid #DFE1E6;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .poll-result.active {
+            display: block;
+        }
+
+        .poll-bar {
+            height: 8px;
+            background: var(--primary-light);
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            transition: width 0.6s ease;
+        }
+
+        .poll-percentage {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-light);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            width: 45%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Sprint Board */
+        /* Enhanced Jira Board Simulation */
+        .jira-container {
+            display: flex;
+            height: 600px;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            margin-top: 2rem;
+        }
+
+        .jira-sidebar {
+            width: 240px;
+            background: #F4F5F7;
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .jira-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            color: #42526E;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .jira-sidebar-item.active {
+            background: #EBECF0;
+            color: #0052CC;
+        }
+
+        .jira-sidebar-item:hover:not(.active) {
+            background: #EBECF0;
+        }
+
+        .jira-board-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .jira-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .jira-project-info h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #172B4D;
+            margin-bottom: 0.25rem;
+        }
+
+        .jira-breadcrumbs {
+            font-size: 0.875rem;
+            color: #5E6C84;
+        }
+
+        .jira-controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .jira-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s;
+        }
+
+        .jira-btn-primary {
+            background: #0052CC;
+            color: white;
+        }
+
+        .jira-btn-primary:hover {
+            background: #0065FF;
+        }
+
+        .jira-btn-secondary {
+            background: rgba(9, 30, 66, 0.04);
+            color: #42526E;
+        }
+
+        .jira-btn-secondary:hover {
+            background: rgba(9, 30, 66, 0.08);
+        }
+
+        .sprint-board-wrapper {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            overflow-x: auto;
+            background: #FFFFFF;
+        }
+
+        .sprint-board-enhanced {
+            display: flex;
+            gap: 1rem;
+            height: 100%;
+            min-width: 100%;
+        }
+
+        .jira-column {
+            width: 270px;
+            flex-shrink: 0;
+            background: #F4F5F7;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            max-height: 100%;
+        }
+
+        .jira-column-header {
+            padding: 1rem 1rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #5E6C84;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .jira-badge {
+            background: #EBECF0;
+            color: #42526E;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .jira-column-content {
+            padding: 0 0.5rem 0.5rem;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-height: 150px;
+        }
+
+        .jira-card {
+            background: #FFFFFF;
+            padding: 12px;
+            border-radius: 3px;
+            box-shadow: 0 1px 2px rgba(9, 30, 66, 0.25);
+            cursor: grab;
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+            user-select: none;
+        }
+
+        .jira-card:hover {
+            background: #EBECF0;
+        }
+
+        .jira-card.dragging {
+            background: #fff;
+            box-shadow: 0 5px 10px rgba(9, 30, 66, 0.25);
+            transform: rotate(2deg) scale(1.05);
+            opacity: 0.9;
+            z-index: 100;
+        }
+
+        .jira-card-content {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #172B4D;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .jira-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .jira-detail-modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(9, 30, 66, 0.54);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1050;
+            backdrop-filter: blur(2px);
+        }
+
+        .jira-detail-modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .jira-detail-modal {
+            background: #FFFFFF;
+            width: 900px;
+            height: 80vh;
+            border-radius: 4px;
+            box-shadow: 0 8px 16px -4px rgba(9, 30, 66, 0.25), 0 0 0 1px rgba(9, 30, 66, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .jira-detail-modal-overlay.active .jira-detail-modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .jira-detail-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #DFE1E6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .jira-detail-breadcrumbs {
+            font-size: 0.875rem;
+            color: #6B778C;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .jira-detail-body {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .jira-detail-main {
+            padding: 2rem;
+            overflow-y: auto;
+            border-right: 1px solid #DFE1E6;
+        }
+
+        .jira-detail-sidebar {
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #F4F5F7;
+        }
+
+        .jira-detail-title {
+            font-size: 1.5rem;
+            color: #172B4D;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            line-height: 1.25;
+        }
+
+        .jira-detail-section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #172B4D;
+            margin-bottom: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .jira-description-box {
+            min-height: 100px;
+            padding: 0.5rem;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .jira-description-box:hover {
+            background: #EBECF0;
+        }
+
+        .jira-sidebar-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .jira-sidebar-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6B778C;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .jira-sidebar-value {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #172B4D;
+            padding: 4px;
+            border-radius: 3px;
+        }
+
+        .jira-sidebar-value:hover {
+            background: #EBECF0;
+            cursor: pointer;
+        }
+
+        /* Time Tracking */
+        .time-tracking-bar {
+            height: 6px;
+            background: #DFE1E6;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+            position: relative;
+        }
+
+        .time-tracking-progress {
+            height: 100%;
+            background: #0052CC;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .time-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .time-input-group label {
+            font-size: 0.7rem;
+            color: #6B778C;
+        }
+
+        .time-input-group input {
+            width: 100%;
+            padding: 4px;
+            border: 1px solid #DFE1E6;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .jira-status-badge {
+            background: #DEEBFF;
+            color: #0052CC;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .jira-card-type {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        .type-story {
+            background: #36B37E;
+        }
+
+        .type-bug {
+            background: #FF5630;
+        }
+
+        .type-task {
+            background: #00B8D9;
+        }
+
+        .jira-priority {
+            width: 12px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .priority-high {
+            color: #FF5630;
+            font-weight: bold;
+        }
+
+        .priority-med {
+            color: #FFAB00;
+            font-weight: bold;
+        }
+
+        .jira-key {
+            font-size: 0.75rem;
+            color: #5E6C84;
+            font-family: -apple-system, sans-serif;
+        }
+
+        .jira-avatars {
+            display: flex;
+            padding-left: 6px;
+        }
+
+        .jira-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #DFE1E6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #172B4D;
+            font-weight: 700;
+            border: 2px solid #FFFFFF;
+            margin-left: -6px;
+            position: relative;
+        }
+
+        .avatar-1 {
+            background: #FF5630;
+            color: white;
+        }
+
+        .avatar-2 {
+            background: #0052CC;
+            color: white;
+        }
+
+        .avatar-3 {
+            background: #36B37E;
+            color: white;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1E293B;
+            color: #E2E8F0;
+            padding: 2rem;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 2rem 0;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .code-block .comment {
+            color: #94A3B8;
+        }
+
+        .code-block .keyword {
+            color: #818CF8;
+        }
+
+        .code-block .string {
+            color: #34D399;
+        }
+
+        /* Stats Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 15px rgba(15, 118, 110, 0.2);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(15, 118, 110, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            z-index: 1001;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title-slide h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header {
+                font-size: 2rem;
+            }
+
+            .sprint-board {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+                text-align: left !important;
+                padding-left: 1rem !important;
+            }
+
+            .nav-buttons {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-in {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .animate-in-right {
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        /* Challenge Cards */
+        .challenge-card {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(245, 158, 11, 0.3) 0%, rgba(245, 158, 11, 0.1) 100%);
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <section class="slide title-slide" data-slide="1">
+            <h1>Software Development<br>Life Cycle</h1>
+            <p class="subtitle">An Agile Journey: Building a Real-World Mobile App</p>
+
+        </section>
+
+        <!-- Slide 2: Ice Breaker Poll -->
+        <section class="slide" data-slide="2">
+            <div class="slide-number">02</div>
+            <h2 class="section-header animate-in">Let's Start Interactive! 🎯</h2>
+            <div class="poll-container">
+                <div class="poll-question">What's your biggest challenge in software development?</div>
+                <div class="poll-option" data-option="1" onclick="selectPoll(1)">
+                    <div class="poll-text">
+                        📋 Understanding requirements
+                        <div class="poll-result" id="result-1">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">60%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poll-option" data-option="2" onclick="selectPoll(2)">
+                    <div class="poll-text">
+                        ⏰ Meeting deadlines
+                        <div class="poll-result" id="result-2">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">20%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poll-option" data-option="3" onclick="selectPoll(3)">
+                    <div class="poll-text">
+                        🐛 Handling bugs and testing
+                        <div class="poll-result" id="result-3">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">10%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poll-option" data-option="4" onclick="selectPoll(4)">
+                    <div class="poll-text">
+                        🤝 Team collaboration
+                        <div class="poll-result" id="result-4">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">10%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: What is SDLC? -->
+        <section class="slide" data-slide="3">
+            <div class="slide-number">03</div>
+            <h2 class="section-header animate-in">What is SDLC?</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>Definition</h3>
+                    <p>A structured process for planning, creating, testing, and deploying software systems.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Purpose</h3>
+                    <p>Ensures high-quality software that meets customer expectations within time and budget
+                        constraints.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h3>Key Phases</h3>
+                    <p>Planning → Design → Development → Testing → Deployment → Maintenance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Why Agile? -->
+        <section class="slide" data-slide="4">
+            <div class="slide-number">04</div>
+            <h2 class="section-header animate-in">Why Choose Agile/Scrum?</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">64%</div>
+                    <div class="stat-label">Faster Time to Market</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">47%</div>
+                    <div class="stat-label">Improved Quality</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">83%</div>
+                    <div class="stat-label">Better Team Collaboration</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">71%</div>
+                    <div class="stat-label">Customer Satisfaction</div>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--text-light); margin-top: 2rem; font-size: 0.875rem;">
+                Source: State of Agile Report 2024
+            </p>
+        </section>
+
+        <!-- Slide 5: Case Study Introduction -->
+        <section class="slide" data-slide="5">
+            <div class="slide-number">05</div>
+            <h2 class="section-header animate-in">Our Case Study: FitTrack App 📱</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-icon">💪</div>
+                    <h3>The Project</h3>
+                    <p>A mobile fitness tracking app for university students to monitor workouts, nutrition, and
+                        wellness goals.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>The Team</h3>
+                    <p>5 developers, 1 product owner, 1 scrum master, working in 2-week sprints over 3 months.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>The Challenge</h3>
+                    <p>Deliver MVP within 12 weeks with changing requirements and tight deadlines.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Sprint 1 - Planning -->
+        <section class="slide" data-slide="6">
+            <div class="slide-number">06</div>
+            <h2 class="section-header animate-in">Sprint 1: Planning & Requirements</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Week 1 - Day 1-2</div>
+                        <h3>Sprint Planning Meeting</h3>
+                        <p>Product backlog creation in Jira, user story mapping, and sprint goal definition.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Week 1 - Day 3-10</div>
+                        <h3>Development Sprint</h3>
+                        <p>Daily standups, pair programming, continuous integration with GitHub.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Week 2 - Day 11-12</div>
+                        <h3>Sprint Review & Retro</h3>
+                        <p>Demo to stakeholders, gather feedback, retrospective meeting for improvements.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Estimation Sheet -->
+        <section class="slide" data-slide="7">
+            <div class="slide-number">07</div>
+            <h2 class="section-header animate-in">Project Estimation & Planning 📊</h2>
+
+            <div class="excel-container">
+                <div class="excel-row excel-title">
+                    FitTrack Mobile App Estimation
+                </div>
+                <div class="excel-row">
+                    <div class="excel-cell excel-header">SL</div>
+                    <div class="excel-cell excel-header">Feature Name</div>
+                    <div class="excel-cell excel-header">Sub Task</div>
+                    <div class="excel-cell excel-header">Description</div>
+                    <div class="excel-cell excel-header">User Story</div>
+                    <div class="excel-cell excel-header">Design (H)</div>
+                    <div class="excel-cell excel-header">API (H)</div>
+                    <div class="excel-cell excel-header">Total</div>
+                </div>
+
+                <!-- Row 1: Project Setup -->
+                <div class="excel-row">
+                    <div class="excel-cell">1</div>
+                    <div class="excel-cell">Project Setup</div>
+                    <div class="excel-cell">Env Setup</div>
+                    <div class="excel-cell">Init Repo, CI/CD, Themes</div>
+                    <div class="excel-cell">Set up dev environment & pipeline</div>
+                    <div class="excel-cell">2</div>
+                    <div class="excel-cell">4</div>
+                    <div class="excel-cell">6</div>
+                </div>
+
+                <!-- Row 2: Authentication -->
+                <div class="excel-row">
+                    <div class="excel-cell">2</div>
+                    <div class="excel-cell">Authentication</div>
+                    <div class="excel-cell excel-highlight-yellow">Login</div>
+                    <div class="excel-cell excel-highlight-yellow">Email, Google, Apple Auth</div>
+                    <div class="excel-cell excel-highlight-yellow">As a user, I want to sign in securely...</div>
+                    <div class="excel-cell excel-highlight-yellow">4</div>
+                    <div class="excel-cell excel-highlight-yellow">8</div>
+                    <div class="excel-cell excel-highlight-yellow">12</div>
+                </div>
+
+                <!-- Row 3: Onboarding -->
+                <div class="excel-row">
+                    <div class="excel-cell">3</div>
+                    <div class="excel-cell">Onboarding</div>
+                    <div class="excel-cell">User Profile</div>
+                    <div class="excel-cell">Height, Weight, Age Inputs</div>
+                    <div class="excel-cell">As a user, I want to set up my profile...</div>
+                    <div class="excel-cell">4</div>
+                    <div class="excel-cell">4</div>
+                    <div class="excel-cell">8</div>
+                </div>
+
+                <!-- Row 4: Dashboard -->
+                <div class="excel-row">
+                    <div class="excel-cell">4</div>
+                    <div class="excel-cell">Dashboard</div>
+                    <div class="excel-cell">Home Screen</div>
+                    <div class="excel-cell">Daily Summary, Progress</div>
+                    <div class="excel-cell">As a user, I want to see my daily stats...</div>
+                    <div class="excel-cell">6</div>
+                    <div class="excel-cell">8</div>
+                    <div class="excel-cell">14</div>
+                </div>
+
+                <!-- Row 5: Workout -->
+                <div class="excel-row">
+                    <div class="excel-cell">5</div>
+                    <div class="excel-cell">Workout</div>
+                    <div class="excel-cell">Log Exercise</div>
+                    <div class="excel-cell">Select exercise, Add sets/reps</div>
+                    <div class="excel-cell">As a user, I want to log my workouts...</div>
+                    <div class="excel-cell">8</div>
+                    <div class="excel-cell">12</div>
+                    <div class="excel-cell">20</div>
+                </div>
+
+                <!-- Total Row -->
+                <div class="excel-row excel-total-row">
+                    <div class="excel-cell" style="grid-column: 1 / 6; justify-content: flex-end; padding-right: 20px;">
+                        Total Estimated Hours</div>
+                    <div class="excel-cell">24</div>
+                    <div class="excel-cell">36</div>
+                    <div class="excel-cell">60</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                *Estimates based on developer velocity and historical data
+            </div>
+        </section>
+
+        <!-- Slide 8: Agile Ceremonies -->
+        <section class="slide" data-slide="8">
+            <div class="slide-number">08</div>
+            <h2 class="section-header animate-in">Scrum Ceremonies in Action</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>🗓️ Sprint Planning</h3>
+                    <p><strong>Duration:</strong> 2 hours</p>
+                    <p><strong>Goal:</strong> Select user stories from backlog and commit to sprint deliverables</p>
+                    <p><strong>Tool:</strong> Jira sprint board</p>
+                </div>
+                <div class="card">
+                    <h3>📅 Daily Standup</h3>
+                    <p><strong>Duration:</strong> 15 minutes</p>
+                    <p><strong>Questions:</strong> What did I do? What will I do? Any blockers?</p>
+                    <p><strong>Time:</strong> 9:30 AM via Zoom</p>
+                </div>
+                <div class="card">
+                    <h3>🎬 Sprint Review</h3>
+                    <p><strong>Duration:</strong> 1 hour</p>
+                    <p><strong>Goal:</strong> Demo working software to stakeholders and collect feedback</p>
+                    <p><strong>Attendees:</strong> Team + Product Owner + Users</p>
+                </div>
+                <div class="card">
+                    <h3>🔄 Retrospective</h3>
+                    <p><strong>Duration:</strong> 1 hour</p>
+                    <p><strong>Focus:</strong> What went well? What to improve? Action items for next sprint</p>
+                    <p><strong>Format:</strong> Start-Stop-Continue</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Interactive Sprint Board -->
+        <!-- Slide 8: Interactive Sprint Board -->
+        <section class="slide" data-slide="9" style="background: #FAFBFC;">
+            <div class="slide-number">09</div>
+            <h2 class="section-header animate-in">Jira Board Simulation 🎯</h2>
+            <p style="color: var(--text-light); margin-bottom: 1rem;">Experience the real Agile workflow. Drag cards to
+                update their status!</p>
+
+            <div class="jira-container">
+                <!-- Sidebar -->
+                <div class="jira-sidebar">
+                    <div
+                        style="font-size: 1.25rem; font-weight: 700; color: #172B4D; padding: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span
+                            style="background: #0052CC; width: 24px; height: 24px; border-radius: 4px; display: block;"></span>
+                        Jira Software
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <div class="jira-sidebar-item">📊 Roadmap</div>
+                        <div class="jira-sidebar-item">📋 Backlog</div>
+                        <div class="jira-sidebar-item active">🚀 Active Sprint</div>
+                        <div class="jira-sidebar-item">📉 Reports</div>
+                        <div class="jira-sidebar-item">⚠️ Issues</div>
+                        <div class="jira-sidebar-item">📦 Releases</div>
+                    </div>
+                </div>
+
+                <!-- Main Board Area -->
+                <div class="jira-board-area">
+                    <div class="jira-header">
+                        <div class="jira-project-info">
+                            <div class="jira-breadcrumbs">Projects / FitTrack App / FT-1</div>
+                            <h2>FitTrack Sprint 4</h2>
+                        </div>
+                        <div class="jira-controls">
+                            <span
+                                style="font-size: 0.875rem; color: #5E6C84; display: flex; align-items: center; gap: 0.5rem;">
+                                <span>3 days remaining</span>
+                                <button class="jira-btn jira-btn-secondary">Complete Sprint</button>
+                                <button class="jira-btn jira-btn-primary" onclick="openCreateModal()">Create
+                                    Issue</button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="sprint-board-wrapper">
+                        <div class="sprint-board-enhanced">
+                            <!-- Column 1: To Do -->
+                            <div class="jira-column">
+                                <div class="jira-column-header">
+                                    TO DO <span class="jira-badge">1</span>
+                                </div>
+                                <div class="jira-column-content" data-status="todo">
+                                    <div class="jira-card" draggable="true" id="card-1">
+                                        <div class="jira-card-content">Design Nutrition Analysis UI</div>
+                                        <div class="jira-card-footer">
+                                            <div class="jira-card-meta">
+                                                <div class="jira-card-type type-story"></div>
+                                                <span class="jira-priority priority-high">↑</span>
+                                                <span class="jira-key">FT-103</span>
+                                            </div>
+                                            <div class="jira-avatars">
+                                                <div class="jira-avatar avatar-1">JD</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="jira-card" draggable="true" id="card-2">
+                                        <div class="jira-card-content">Optimize Database Queries</div>
+                                        <div class="jira-card-footer">
+                                            <div class="jira-card-meta">
+                                                <div class="jira-card-type type-task"></div>
+                                                <span class="jira-priority priority-med">=</span>
+                                                <span class="jira-key">FT-142</span>
+                                            </div>
+                                            <div class="jira-avatars">
+                                                <div class="jira-avatar avatar-2">AS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Column 2: In Progress -->
+                            <div class="jira-column">
+                                <div class="jira-column-header">
+                                    IN PROGRESS <span class="jira-badge">2</span>
+                                </div>
+                                <div class="jira-column-content" data-status="progress">
+                                    <div class="jira-card" draggable="true" id="card-3">
+                                        <div class="jira-card-content">Implement User Auth API</div>
+                                        <div class="jira-card-footer">
+                                            <div class="jira-card-meta">
+                                                <div class="jira-card-type type-story"></div>
+                                                <span class="jira-priority priority-high">↑</span>
+                                                <span class="jira-key">FT-89</span>
+                                            </div>
+                                            <div class="jira-avatars">
+                                                <div class="jira-avatar avatar-3">MK</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Column 3: In Review -->
+                            <div class="jira-column">
+                                <div class="jira-column-header">
+                                    IN REVIEW <span class="jira-badge">1</span>
+                                </div>
+                                <div class="jira-column-content" data-status="review">
+                                    <div class="jira-card" draggable="true" id="card-4">
+                                        <div class="jira-card-content">Fix Crash on Login Screen</div>
+                                        <div class="jira-card-footer">
+                                            <div class="jira-card-meta">
+                                                <div class="jira-card-type type-bug"></div>
+                                                <span class="jira-priority priority-high">↑</span>
+                                                <span class="jira-key">FT-92</span>
+                                            </div>
+                                            <div class="jira-avatars">
+                                                <div class="jira-avatar avatar-1">JD</div>
+                                                <div class="jira-avatar avatar-2">AS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Column 4: Done -->
+                            <div class="jira-column">
+                                <div class="jira-column-header">
+                                    DONE <span class="jira-badge">2</span>
+                                </div>
+                                <div class="jira-column-content" data-status="done">
+                                    <div class="jira-card" draggable="true" id="card-5"
+                                        style="text-decoration: line-through; color: #6B778C;">
+                                        <div class="jira-card-content">Setup CI/CD Pipeline</div>
+                                        <div class="jira-card-footer">
+                                            <div class="jira-card-meta">
+                                                <div class="jira-card-type type-task"></div>
+                                                <span class="jira-priority priority-med">=</span>
+                                                <span class="jira-key">FT-45</span>
+                                            </div>
+                                            <div class="jira-avatars">
+                                                <div class="jira-avatar avatar-2">AS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Issue Modal -->
+        <div class="jira-modal-overlay" id="createIssueModal">
+            <div class="jira-modal">
+                <div class="jira-modal-header">
+                    <h2>Create Issue</h2>
+                    <button class="jira-btn jira-btn-secondary" onclick="closeModal()"
+                        style="padding: 0.25rem 0.5rem; border: none; background: transparent; font-size: 1.25rem; line-height: 1;">✕</button>
+                </div>
+                <div class="jira-modal-content">
+                    <div class="jira-form-group">
+                        <label class="jira-label">Issue Type</label>
+                        <div class="jira-type-selector">
+                            <div class="jira-type-options-container" style="display: flex; gap: 1rem;">
+                                <div class="jira-type-option selected" onclick="selectType(this, 'story')"
+                                    style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 2px solid #DFE1E6; border-radius: 3px; cursor: pointer;">
+                                    <div class="jira-card-type type-story"></div> Story
+                                </div>
+                                <div class="jira-type-option" onclick="selectType(this, 'task')"
+                                    style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 2px solid #DFE1E6; border-radius: 3px; cursor: pointer;">
+                                    <div class="jira-card-type type-task"></div> Task
+                                </div>
+                                <div class="jira-type-option" onclick="selectType(this, 'bug')"
+                                    style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 2px solid #DFE1E6; border-radius: 3px; cursor: pointer;">
+                                    <div class="jira-card-type type-bug"></div> Bug
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="jira-form-group">
+                        <label class="jira-label">Summary</label>
+                        <input type="text" class="jira-input" id="issueSummary" placeholder="What needs to be done?"
+                            autocomplete="off">
+                    </div>
+                    <div class="jira-form-group">
+                        <label class="jira-label">Priority</label>
+                        <select class="jira-select" id="issuePriority">
+                            <option value="med">Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="jira-modal-footer">
+                    <button class="jira-btn jira-btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="jira-btn jira-btn-primary" onclick="createIssue()">Create</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Edit Issue Modal -->
+        <div class="jira-detail-modal-overlay" id="issueDetailModal">
+            <div class="jira-detail-modal">
+                <div class="jira-detail-header">
+                    <div class="jira-detail-breadcrumbs">
+                        <span id="detailKey">FT-101</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <span class="jira-status-badge">IN PROGRESS</span>
+                        <button class="jira-btn jira-btn-secondary" onclick="closeDetailModal()"
+                            style="padding: 0.25rem 0.5rem; border: none; background: transparent; font-size: 1.25rem; line-height: 1;">✕</button>
+                    </div>
+                </div>
+                <div class="jira-detail-body">
+                    <div class="jira-detail-main">
+                        <h1 class="jira-detail-title" id="detailSummary">Issue Summary</h1>
+
+                        <div class="jira-detail-section-title">Description</div>
+                        <div class="jira-description-box" contenteditable="true">
+                            Click to add a description...
+                        </div>
+
+                        <div class="jira-detail-section-title">Attachments</div>
+                        <div
+                            style="border: 2px dashed #DFE1E6; padding: 1rem; border-radius: 4px; text-align: center; color: #6B778C; font-size: 0.875rem;">
+                            Drop files here to attach
+                        </div>
+
+                        <div class="jira-detail-section-title">Activity</div>
+                        <div
+                            style="display: flex; gap: 0.5rem; border-bottom: 1px solid #DFE1E6; padding-bottom: 0.5rem;">
+                            <span
+                                style="font-weight: 600; font-size: 0.875rem; border-bottom: 2px solid #0052CC; padding-bottom: 0.5rem;">Comments</span>
+                            <span style="font-size: 0.875rem; color: #6B778C; padding-left: 0.5rem;">History</span>
+                        </div>
+                        <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+                            <div class="jira-avatar avatar-3">ME</div>
+                            <input type="text" placeholder="Add a comment..."
+                                style="flex: 1; padding: 0.5rem; border: 1px solid #DFE1E6; border-radius: 3px;">
+                        </div>
+                    </div>
+                    <div class="jira-detail-sidebar">
+                        <div class="jira-sidebar-group">
+                            <label class="jira-sidebar-label">Status</label>
+                            <div class="jira-sidebar-value" style="background: transparent; padding: 0;">
+                                <select class="jira-select" style="width: auto;">
+                                    <option>To Do</option>
+                                    <option selected>In Progress</option>
+                                    <option>Done</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="jira-sidebar-group">
+                            <label class="jira-sidebar-label">Assignee</label>
+                            <div class="jira-sidebar-value">
+                                <div class="jira-avatar avatar-3" style="width: 20px; height: 20px; font-size: 8px;">ME
+                                </div>
+                                <span>Assign to me</span>
+                            </div>
+                        </div>
+
+                        <div class="jira-sidebar-group">
+                            <label class="jira-sidebar-label">Story Points</label>
+                            <input type="number" class="jira-input" style="width: 80px;" value="5">
+                        </div>
+
+                        <div class="jira-sidebar-group">
+                            <label class="jira-sidebar-label">Time Tracking</label>
+                            <div class="time-tracking-bar">
+                                <div class="time-tracking-progress" id="timeProgress" style="width: 0%"></div>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #6B778C;">
+                                <span id="timeLoggedDisplay">0h logged</span>
+                                <span id="timeRemainingDisplay">0h remaining</span>
+                            </div>
+                            <div class="time-inputs">
+                                <div class="time-input-group">
+                                    <label>Original Estimate (h)</label>
+                                    <input type="number" id="originalEstimate" onchange="updateTimeTracking()"
+                                        placeholder="0">
+                                </div>
+                                <div class="time-input-group">
+                                    <label>Time Spent (h)</label>
+                                    <input type="number" id="timeSpent" onchange="updateTimeTracking()" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="jira-sidebar-group">
+                            <div style="font-size: 0.75rem; color: #6B778C;">
+                                Created 2 days ago<br>
+                                Updated 2 hours ago
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: User Stories in Jira -->
+        <section class="slide" data-slide="10">
+            <div class="slide-number">10</div>
+            <h2 class="section-header animate-in">User Stories & Acceptance Criteria</h2>
+            <div class="card" style="max-width: 900px; margin: 2rem auto;">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Example User Story</h3>
+                <div class="code-block">
+                    <span class="keyword">As a</span> <span class="string">university student</span>
+                    <span class="keyword">I want to</span> <span class="string">log my daily workouts with exercises,
+                        sets, and reps</span>
+                    <span class="keyword">So that</span> <span class="string">I can track my fitness progress over
+                        time</span>
+
+                    <span class="comment">// Acceptance Criteria:</span>
+                    ✓ User can create a new workout entry
+                    ✓ User can add multiple exercises to a workout
+                    ✓ Each exercise includes: name, sets, reps, weight
+                    ✓ Workout is saved to local database
+                    ✓ User can view workout history
+
+                    <span class="comment">// Story Points: 5</span>
+                    <span class="comment">// Priority: High</span>
+                    <span class="comment">// Sprint: Sprint 2</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Challenges & Solutions -->
+        <section class="slide" data-slide="11">
+            <div class="slide-number">11</div>
+            <h2 class="section-header animate-in">Real Challenges We Faced</h2>
+
+            <div class="challenge-card">
+                <h3 style="margin-bottom: 0.5rem;">⚠️ Challenge #1: Scope Creep</h3>
+                <p><strong>Issue:</strong> Product owner kept adding features mid-sprint, disrupting team velocity.</p>
+            </div>
+            <div class="solution-card">
+                <h3 style="margin-bottom: 0.5rem;">✅ Solution</h3>
+                <p><strong>Action:</strong> Implemented strict backlog refinement sessions and "parking lot" for new
+                    ideas. New requests added to next sprint only.</p>
+                <p><strong>Result:</strong> Team velocity stabilized from 18 → 32 story points per sprint.</p>
+            </div>
+
+            <div class="challenge-card" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 0.5rem;">⚠️ Challenge #2: Technical Debt</h3>
+                <p><strong>Issue:</strong> Quick fixes in Sprint 1 created bugs in Sprint 3, slowing development by 40%.
+                </p>
+            </div>
+            <div class="solution-card">
+                <h3 style="margin-bottom: 0.5rem;">✅ Solution</h3>
+                <p><strong>Action:</strong> Allocated 20% of sprint capacity to refactoring and code review enforcement.
+                </p>
+                <p><strong>Result:</strong> Bug count reduced from 23 → 7, development speed increased.</p>
+            </div>
+        </section>
+
+        <!-- Slide 11: Testing in Agile -->
+        <section class="slide" data-slide="12">
+            <div class="slide-number">12</div>
+            <h2 class="section-header animate-in">Testing Throughout the Sprint</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>🧪 Unit Testing</h3>
+                    <p><strong>Tool:</strong> Jest for JavaScript</p>
+                    <p><strong>Coverage:</strong> 85% code coverage requirement</p>
+                    <p>Automated tests run on every commit via CI/CD pipeline</p>
+                </div>
+                <div class="card">
+                    <h3>🔗 Integration Testing</h3>
+                    <p><strong>Tool:</strong> Postman for API testing</p>
+                    <p><strong>Frequency:</strong> After each feature completion</p>
+                    <p>Validates communication between components</p>
+                </div>
+                <div class="card">
+                    <h3>👤 User Acceptance Testing</h3>
+                    <p><strong>Participants:</strong> 10 beta users</p>
+                    <p><strong>Timing:</strong> End of each sprint</p>
+                    <p>Real users validate features match requirements</p>
+                </div>
+                <div class="card">
+                    <h3>🔄 Regression Testing</h3>
+                    <p><strong>Tool:</strong> Automated test suite</p>
+                    <p><strong>When:</strong> Before each sprint demo</p>
+                    <p>Ensures new features don't break existing functionality</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Sprint Metrics -->
+        <section class="slide" data-slide="13">
+            <div class="slide-number">13</div>
+            <h2 class="section-header animate-in">Our Sprint Metrics</h2>
+            <div class="card" style="max-width: 1000px; margin: 2rem auto; padding: 3rem;">
+                <h3 style="text-align: center; margin-bottom: 2rem;">Velocity Chart (Story Points per Sprint)</h3>
+                <div
+                    style="display: flex; align-items: flex-end; justify-content: space-around; height: 300px; border-bottom: 3px solid var(--border); padding: 1rem;">
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 80px; height: 90px; background: linear-gradient(180deg, var(--primary-light), var(--primary)); border-radius: 8px 8px 0 0;">
+                        </div>
+                        <span style="margin-top: 1rem; font-weight: 600;">Sprint 1</span>
+                        <span style="color: var(--text-light); font-size: 0.875rem;">18 pts</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 80px; height: 150px; background: linear-gradient(180deg, var(--primary-light), var(--primary)); border-radius: 8px 8px 0 0;">
+                        </div>
+                        <span style="margin-top: 1rem; font-weight: 600;">Sprint 2</span>
+                        <span style="color: var(--text-light); font-size: 0.875rem;">25 pts</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 80px; height: 180px; background: linear-gradient(180deg, var(--primary-light), var(--primary)); border-radius: 8px 8px 0 0;">
+                        </div>
+                        <span style="margin-top: 1rem; font-weight: 600;">Sprint 3</span>
+                        <span style="color: var(--text-light); font-size: 0.875rem;">30 pts</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 80px; height: 200px; background: linear-gradient(180deg, var(--accent), var(--warning)); border-radius: 8px 8px 0 0;">
+                        </div>
+                        <span style="margin-top: 1rem; font-weight: 600;">Sprint 4</span>
+                        <span style="color: var(--text-light); font-size: 0.875rem;">32 pts</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 80px; height: 195px; background: linear-gradient(180deg, var(--accent), var(--warning)); border-radius: 8px 8px 0 0;">
+                        </div>
+                        <span style="margin-top: 1rem; font-weight: 600;">Sprint 5</span>
+                        <span style="color: var(--text-light); font-size: 0.875rem;">31 pts</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div
+                            style="width: 80px; height: 210px; background: linear-gradient(180deg, var(--success), #059669); border-radius: 8px 8px 0 0;">
+                        </div>
+                        <span style="margin-top: 1rem; font-weight: 600;">Sprint 6</span>
+                        <span style="color: var(--text-light); font-size: 0.875rem;">34 pts</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Tools & Technologies -->
+        <section class="slide" data-slide="14">
+            <div class="slide-number">14</div>
+            <h2 class="section-header animate-in">Our Agile Tech Stack</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Jira</h3>
+                    <p>Sprint planning, backlog management, burndown charts, and velocity tracking.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💬</div>
+                    <h3>Slack</h3>
+                    <p>Team communication, daily standups, and automated notifications from Jira/GitHub.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔧</div>
+                    <h3>GitHub</h3>
+                    <p>Version control, pull requests, code reviews, and CI/CD with GitHub Actions.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎥</div>
+                    <h3>Zoom</h3>
+                    <p>Remote standups, sprint planning, reviews, and retrospectives.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧪</div>
+                    <h3>Postman</h3>
+                    <p>API testing, automated test collections, and integration validation.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>Figma</h3>
+                    <p>UI/UX design collaboration, prototyping, and design handoff to developers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Final Results -->
+        <section class="slide" data-slide="15">
+            <div class="slide-number">15</div>
+            <h2 class="section-header animate-in">Project Results 🎉</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">13</div>
+                    <div class="stat-label">Weeks to MVP</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">185</div>
+                    <div class="stat-label">Story Points Delivered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">94%</div>
+                    <div class="stat-label">Code Coverage</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4.6/5</div>
+                    <div class="stat-label">User Satisfaction</div>
+                </div>
+            </div>
+            <div class="card" style="max-width: 800px; margin: 3rem auto;">
+                <h3 style="margin-bottom: 1rem;">Key Deliverables</h3>
+                <p>✅ User authentication & profile management<br>
+                    ✅ Workout logging with 50+ exercises<br>
+                    ✅ Nutrition tracking & calorie calculator<br>
+                    ✅ Progress visualization & analytics<br>
+                    ✅ Social features & workout sharing<br>
+                    ✅ Mobile apps for iOS & Android</p>
+            </div>
+        </section>
+
+        <!-- Slide 15: Lessons Learned -->
+        <section class="slide" data-slide="16">
+            <div class="slide-number">16</div>
+            <h2 class="section-header animate-in">Key Takeaways 💡</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>1️⃣ Communication is King</h3>
+                    <p>Daily standups and retrospectives kept everyone aligned. <span class="highlight">Transparent
+                            communication prevented 90% of potential blockers.</span></p>
+                </div>
+                <div class="card">
+                    <h3>2️⃣ Embrace Change</h3>
+                    <p>Agile allows flexibility. We pivoted features 3 times based on user feedback and delivered better
+                        results.</p>
+                </div>
+                <div class="card">
+                    <h3>3️⃣ Prioritize Ruthlessly</h3>
+                    <p>Focus on MVP first. We cut 40% of "nice-to-have" features to deliver core value on time.</p>
+                </div>
+                <div class="card">
+                    <h3>4️⃣ Automate Everything</h3>
+                    <p>CI/CD saved 15+ hours/week. Automated testing caught bugs before they reached production.</p>
+                </div>
+                <div class="card">
+                    <h3>5️⃣ User Feedback Early</h3>
+                    <p>Sprint reviews with real users uncovered usability issues we never anticipated.</p>
+                </div>
+                <div class="card">
+                    <h3>6️⃣ Celebrate Wins</h3>
+                    <p>Recognizing small victories in retros boosted team morale and productivity by 35%.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16: Q&A Poll -->
+        <section class="slide" data-slide="17">
+            <div class="slide-number">17</div>
+            <h2 class="section-header animate-in">Quick Check! ✋</h2>
+            <div class="poll-container">
+                <div class="poll-question">What was the most valuable Agile practice for our team?</div>
+                <div class="poll-option" data-option="a" onclick="selectPoll2('a')">
+                    <div class="poll-text">
+                        📅 Daily Standups
+                        <div class="poll-result" id="result-a">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poll-option" data-option="b" onclick="selectPoll2('b')">
+                    <div class="poll-text">
+                        🔄 Sprint Retrospectives
+                        <div class="poll-result" id="result-b">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poll-option" data-option="c" onclick="selectPoll2('c')">
+                    <div class="poll-text">
+                        👤 User Story Mapping
+                        <div class="poll-result" id="result-c">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poll-option" data-option="d" onclick="selectPoll2('d')">
+                    <div class="poll-text">
+                        🎯 Continuous Integration/Deployment
+                        <div class="poll-result" id="result-d">
+                            <div class="poll-bar" style="width: 0%"></div>
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 17: Resources -->
+        <section class="slide" data-slide="18">
+            <div class="slide-number">18</div>
+            <h2 class="section-header animate-in">Learn More 📚</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>📖 Recommended Reading</h3>
+                    <p>• "Scrum: The Art of Doing Twice the Work in Half the Time" - Jeff Sutherland<br>
+                        • "User Stories Applied" - Mike Cohn<br>
+                        • "The Lean Startup" - Eric Ries</p>
+                </div>
+                <div class="card">
+                    <h3>🎓 Online Courses</h3>
+                    <p>• Scrum.org - Professional Scrum Master<br>
+                        • Coursera - Agile Development Specialization<br>
+                        • Udemy - Jira for Agile Teams</p>
+                </div>
+                <div class="card">
+                    <h3>🛠️ Tools to Explore</h3>
+                    <p>• Jira / Trello / Linear<br>
+                        • GitHub / GitLab<br>
+                        • Slack / Microsoft Teams<br>
+                        • Figma / Adobe XD</p>
+                </div>
+                <div class="card">
+                    <h3>🌐 Communities</h3>
+                    <p>• Scrum Alliance<br>
+                        • Agile Alliance<br>
+                        • Dev.to Community<br>
+                        • Local Agile Meetups</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 18: Thank You -->
+        <section class="slide title-slide" data-slide="19">
+            <h1 style="font-size: 3.5rem;">Thank You!</h1>
+            <p class="subtitle">Questions & Discussion</p>
+            <div style="margin-top: 3rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <div style="background: rgba(255,255,255,0.1); padding: 1rem 2rem; border-radius: 12px;">
+                    <p style="opacity: 0.8; margin-bottom: 0.5rem; font-size: 0.875rem;">Email</p>
+                    <p style="font-weight: 600;">mozammal.hossain@brainstation-23.com</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 1rem 2rem; border-radius: 12px;">
+                    <p style="opacity: 0.8; margin-bottom: 0.5rem; font-size: 0.875rem;">GitHub</p>
+                    <p style="font-weight: 600;">github.com/mozammal-hossain</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 19;
+        const pollResults = [0, 0, 0, 0];
+        const pollResults2 = { a: 0, b: 0, c: 0, d: 0 };
+
+        function updateProgress() {
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                slide.style.display = index + 1 === n ? 'flex' : 'none';
+            });
+
+            document.getElementById('prevBtn').disabled = n === 1;
+            document.getElementById('nextBtn').disabled = n === totalSlides;
+
+            updateProgress();
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // Poll functionality
+        function selectPoll(option) {
+            pollResults[option - 1]++;
+            const total = pollResults.reduce((a, b) => a + b, 0);
+
+            document.querySelectorAll('.poll-option').forEach((opt, idx) => {
+                const resultDiv = opt.querySelector('.poll-result');
+                const bar = resultDiv.querySelector('.poll-bar');
+                const percentage = resultDiv.querySelector('.poll-percentage');
+
+                resultDiv.classList.add('active');
+                const percent = total > 0 ? Math.round((pollResults[idx] / total) * 100) : 0;
+                bar.style.width = percent + '%';
+                percentage.textContent = percent + '%';
+            });
+        }
+
+        function selectPoll2(option) {
+            pollResults2[option]++;
+            const total = Object.values(pollResults2).reduce((a, b) => a + b, 0);
+
+            ['a', 'b', 'c', 'd'].forEach(opt => {
+                const resultDiv = document.getElementById('result-' + opt);
+                const bar = resultDiv.querySelector('.poll-bar');
+                const percentage = resultDiv.querySelector('.poll-percentage');
+
+                resultDiv.classList.add('active');
+                const percent = total > 0 ? Math.round((pollResults2[opt] / total) * 100) : 0;
+                bar.style.width = percent + '%';
+                percentage.textContent = percent + '%';
+            });
+        }
+
+        // Drag and drop for sprint board
+        // Drag and drop for sprint board
+        let draggedElement = null;
+
+        // Initialize drag and drop and Click listeners
+        function initializeCardListeners() {
+            document.querySelectorAll('.jira-card').forEach(card => {
+                // Remove old listeners to avoid duplicates (clone node trick is simplest)
+                const newCard = card.cloneNode(true);
+                card.parentNode.replaceChild(newCard, card);
+
+                // Re-select to get the new reference
+                const activeCard = newCard;
+
+                // Drag start
+                activeCard.addEventListener('dragstart', (e) => {
+                    draggedElement = e.target;
+                    e.target.classList.add('dragging');
+                });
+
+                // Drag end
+                activeCard.addEventListener('dragend', (e) => {
+                    e.target.classList.remove('dragging');
+                    draggedElement = null;
+                });
+
+                // Click to open details
+                activeCard.addEventListener('click', (e) => {
+                    // Prevent click if we were just dragging
+                    if (activeCard.classList.contains('dragging')) return;
+
+                    const cardContent = activeCard.querySelector('.jira-card-content').textContent;
+                    const cardKey = activeCard.querySelector('.jira-key').textContent;
+                    openIssueDetails(cardContent, cardKey);
+                });
+            });
+        }
+
+        // Call initially
+        initializeCardListeners();
+
+        // Issue Details Modal Logic
+        function openIssueDetails(summary, key) {
+            document.getElementById('issueDetailModal').classList.add('active');
+            document.getElementById('detailSummary').textContent = summary || 'Issue Summary';
+            document.getElementById('detailKey').textContent = key || 'FT-XXX';
+
+            // Reset fields
+            document.getElementById('originalEstimate').value = '';
+            document.getElementById('timeSpent').value = '';
+            updateTimeTracking();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('issueDetailModal').classList.remove('active');
+        }
+
+        function updateTimeTracking() {
+            const original = parseFloat(document.getElementById('originalEstimate').value) || 0;
+            const spent = parseFloat(document.getElementById('timeSpent').value) || 0;
+
+            // Calculate progress
+            let progress = 0;
+            if (original > 0) {
+                progress = (spent / original) * 100;
+                if (progress > 100) progress = 100;
+            } else if (spent > 0) {
+                progress = 100; // If spent but no estimate
+            }
+
+            document.getElementById('timeProgress').style.width = progress + '%';
+            document.getElementById('timeLoggedDisplay').textContent = spent + 'h logged';
+
+            const remaining = Math.max(0, original - spent);
+            document.getElementById('timeRemainingDisplay').textContent = remaining + 'h remaining';
+        }
+
+        document.querySelectorAll('.jira-column-content').forEach(column => {
+            column.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                // Add highlight effect if needed
+                column.style.background = '#E3E4E6';
+            });
+
+            column.addEventListener('dragleave', (e) => {
+                column.style.background = ''; // Reset
+            });
+
+            column.addEventListener('drop', (e) => {
+                e.preventDefault();
+                column.style.background = ''; // Reset
+                if (draggedElement) {
+                    column.appendChild(draggedElement);
+
+                    // Optional: Visual feedback on drop (e.g. strike through if moved to Done)
+                    if (column.getAttribute('data-status') === 'done') {
+                        draggedElement.style.textDecoration = 'line-through';
+                        draggedElement.style.color = '#6B778C';
+                    } else {
+                        draggedElement.style.textDecoration = 'none';
+                        draggedElement.style.color = '';
+                    }
+
+                    // Optional: Update badge counts
+                    updateBadges();
+                }
+            });
+        });
+
+        // Modal Logic
+        let selectedIssueType = 'story';
+        let issueCount = 100;
+
+        function openCreateModal() {
+            document.getElementById('createIssueModal').classList.add('active');
+            document.getElementById('issueSummary').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('createIssueModal').classList.remove('active');
+            document.getElementById('issueSummary').value = '';
+        }
+
+        function selectType(el, type) {
+            document.querySelectorAll('.jira-type-option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedIssueType = type;
+        }
+
+        function createIssue() {
+            const summary = document.getElementById('issueSummary').value;
+            const priority = document.getElementById('issuePriority').value;
+
+            if (!summary) return;
+
+            const todoColumn = document.querySelector('[data-status="todo"]');
+            issueCount++;
+
+            const cardId = 'card-new-' + issueCount;
+            const priorityClass = priority === 'high' ? 'priority-high' : 'priority-med';
+            const priorityIcon = priority === 'high' ? '↑' : '=';
+
+            const cardHtml = `
+                <div class="jira-card" draggable="true" id="${cardId}">
+                    <div class="jira-card-content">${summary}</div>
+                    <div class="jira-card-footer">
+                        <div class="jira-card-meta">
+                            <div class="jira-card-type type-${selectedIssueType}"></div>
+                            <span class="jira-priority ${priorityClass}">${priorityIcon}</span>
+                            <span class="jira-key">FT-${issueCount}</span>
+                        </div>
+                        <div class="jira-avatars">
+                            <div class="jira-avatar avatar-3">ME</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            todoColumn.insertAdjacentHTML('beforeend', cardHtml);
+
+            // Re-attach listeners to all cards (simplest way to ensure everything is consistent)
+            initializeCardListeners();
+
+            updateBadges();
+            closeModal();
+        }
+
+        function updateBadges() {
+            document.querySelectorAll('.jira-column').forEach(col => {
+                const count = col.querySelectorAll('.jira-card').length;
+                const badge = col.querySelector('.jira-badge');
+                if (badge) badge.textContent = count;
+            });
+        }
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+
+</html>
